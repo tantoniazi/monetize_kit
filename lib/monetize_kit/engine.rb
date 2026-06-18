@@ -9,5 +9,9 @@ module MonetizeKit
         include MonetizeKitHelper
       end
     end
+
+    rake_tasks do
+      load root.join("lib/tasks/monetize_kit.rake")
+    end
   end
 end

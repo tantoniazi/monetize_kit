@@ -28,15 +28,19 @@ gem "monetize_kit", path: "../monetize_kit"
 gem "monetize_kit", git: "https://github.com/tantoniazi/monetize_kit.git"
 ```
 
-Then:
+Then run the installer:
 
 ```bash
 bundle install
+rails monetize_kit:install
+# or: rails generate monetize_kit:install
 ```
+
+This creates `config/initializers/monetize_kit.rb` and adds the engine mount to `config/routes.rb`.
 
 ## Configuration
 
-Create `config/initializers/monetize_kit.rb`:
+The installer creates `config/initializers/monetize_kit.rb`. You can also create it manually:
 
 ```ruby
 MonetizeKit.setup do |config|
@@ -44,12 +48,12 @@ MonetizeKit.setup do |config|
   config.enabled = Rails.env.production?
 
   config.adsense_slots = {
-    top: "1234567890",
-    sidebar: "2345678901",
-    footer: "3456789012",
-    result_1: "4567890123",
-    result_2: "5678901234",
-    blog_inline: "6789012345"
+    top: ENV.fetch("ADSENSE_SLOT_TOP", "1234567890"),
+    sidebar: ENV.fetch("ADSENSE_SLOT_SIDEBAR", "2345678901"),
+    footer: ENV.fetch("ADSENSE_SLOT_FOOTER", "3456789012"),
+    result_1: ENV.fetch("ADSENSE_SLOT_RESULT_1", "4567890123"),
+    result_2: ENV.fetch("ADSENSE_SLOT_RESULT_2", "5678901234"),
+    blog_inline: ENV.fetch("ADSENSE_SLOT_BLOG_INLINE", "6789012345")
   }
 end
 ```
@@ -58,7 +62,7 @@ Replace slot IDs with your real AdSense ad unit IDs. Set `config.enabled = false
 
 ## Mount engine routes
 
-In `config/routes.rb`:
+The installer adds this to `config/routes.rb` if it is not already present:
 
 ```ruby
 Rails.application.routes.draw do
