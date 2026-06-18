@@ -1,5 +1,6 @@
 # frozen_string_literal: true
 
+require "rails"
 require "monetize_kit"
 
 RSpec.configure do |config|

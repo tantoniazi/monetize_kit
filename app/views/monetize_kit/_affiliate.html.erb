@@ -1,15 +1,21 @@
 <% if links.any? %>
   <div class="monetize-affiliate monetize-affiliate--<%= category %>">
-    <ul class="monetize-affiliate__list">
-      <% links.each do |link| %>
-        <li class="monetize-affiliate__item">
-          <%= link_to link[:name],
-                      link[:url],
-                      class: "monetize-affiliate__link",
-                      target: "_blank",
-                      rel: "noopener sponsored" %>
-        </li>
-      <% end %>
-    </ul>
+    <% links.each do |link| %>
+      <div class="monetize-affiliate__item">
+        <% if link[:tagline].present? %>
+          <p class="monetize-affiliate__tagline"><%= link[:tagline] %></p>
+        <% end %>
+
+        <%= link_to link[:cta] || "Saiba mais",
+                    monetize_kit.track_click_path(
+                      type: "affiliate",
+                      id: link[:id] || link[:name].parameterize,
+                      redirect_to: link[:url]
+                    ),
+                    class: "monetize-affiliate__cta",
+                    target: "_blank",
+                    rel: "noopener sponsored" %>
+      </div>
+    <% end %>
   </div>
 <% end %>

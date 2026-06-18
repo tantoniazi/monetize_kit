@@ -1,17 +1,27 @@
 # frozen_string_literal: true
 
 module MonetizeKitHelper
-  def monetize_adsense(slot: nil)
+  def monetize_adsense(slot: nil, position: nil)
     return unless MonetizeKit::Adsense.enabled?
 
-    render partial: "monetize_kit/adsense", locals: { slot: slot }
+    resolved_slot = MonetizeKit::Adsense.resolve_slot(position: position, slot: slot)
+    return if resolved_slot.blank?
+
+    render partial: "monetize_kit/adsense", locals: { slot: resolved_slot, position: position }
   end
 
-  def monetize_affiliate(category:)
-    links = MonetizeKit::Affiliate.for(category)
+  def monetize_affiliate(category: nil, path: nil)
+    links = if path.present?
+              MonetizeKit::Affiliate.for_page(path)
+            elsif category.present?
+              MonetizeKit::Affiliate.for(category)
+            else
+              []
+            end
     return if links.empty?
 
-    render partial: "monetize_kit/affiliate", locals: { links: links, category: category }
+    resolved_category = category || MonetizeKit::Affiliate.infer_category(path)
+    render partial: "monetize_kit/affiliate", locals: { links: links, category: resolved_category }
   end
 
   def monetize_banner(position:)

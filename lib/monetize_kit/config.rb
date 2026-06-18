@@ -2,10 +2,11 @@
 
 module MonetizeKit
   class Config
-    attr_accessor :adsense_client_id, :enabled
+    attr_accessor :adsense_client_id, :adsense_slots, :enabled
 
     def initialize
       @enabled = true
+      @adsense_slots = {}
     end
   end
 

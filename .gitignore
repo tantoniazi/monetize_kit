@@ -10,3 +10,4 @@
 !/tmp/.keep
 /.rspec_status
 /coverage/
+/vendor/
