@@ -2,7 +2,7 @@
 
 Rails engine gem for monetizing web applications: Google AdSense snippets, affiliate links, custom banners, and click/impression tracking via mountable helpers and views.
 
-**v0.1 foundation** — ready for AdSense + affiliates across a mini-SaaS network. Not a full ad network (no admin panel, A/B testing, or geolocation yet).
+**v0.2** — ready for AdSense + affiliates across a mini-SaaS network. Not a full ad network (no admin panel, A/B testing, or geolocation yet).
 
 ## What is included
 
@@ -21,11 +21,14 @@ Rails engine gem for monetizing web applications: Google AdSense snippets, affil
 Add to your Gemfile:
 
 ```ruby
+# From RubyGems
+gem "monetize_kit"
+
 # Local path (development)
 gem "monetize_kit", path: "../monetize_kit"
 
 # Or from Git
-gem "monetize_kit", git: "https://github.com/tantoniazi/monetize_kit.git"
+gem "monetize_kit", git: "https://github.com/tantoniazi/monetizekit.git"
 ```
 
 Then run the installer:

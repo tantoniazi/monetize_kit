@@ -11,7 +11,7 @@ Gem::Specification.new do |spec|
   spec.summary       = "Monetization helpers for Rails apps (AdSense, affiliates, banners, tracking)"
   spec.description   = "A mountable Rails engine with view helpers for Google AdSense, affiliate links, " \
                         "custom banners, and click/impression tracking."
-  spec.homepage      = "https://github.com/tantoniazi/monetize_kit"
+  spec.homepage      = "https://github.com/tantoniazi/monetizekit"
   spec.license       = "MIT"
 
   spec.required_ruby_version = ">= 3.1.0"
@@ -25,11 +25,11 @@ Gem::Specification.new do |spec|
   spec.files = Dir.chdir(File.expand_path(__dir__)) do
     tracked = `git ls-files -z 2>/dev/null`.split("\x0")
     if tracked.empty?
-      Dir["{lib,app,config}/**/*", "LICENSE", "README.md", "Rakefile"].select { |f| File.file?(f) }
+      Dir["{lib,app,config}/**/*", "LICENSE", "README.md", "CHANGELOG.md", "Rakefile"].select { |f| File.file?(f) }
     else
       tracked.select do |f|
         File.file?(f) &&
-          (f.start_with?("lib/", "app/", "config/") || %w[README.md LICENSE Rakefile].include?(f))
+          (f.start_with?("lib/", "app/", "config/") || %w[README.md CHANGELOG.md LICENSE Rakefile].include?(f))
       end
     end
   end
