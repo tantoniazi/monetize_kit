@@ -1,0 +1,15 @@
+<% if links.any? %>
+  <div class="monetize-affiliate monetize-affiliate--<%= category %>">
+    <ul class="monetize-affiliate__list">
+      <% links.each do |link| %>
+        <li class="monetize-affiliate__item">
+          <%= link_to link[:name],
+                      link[:url],
+                      class: "monetize-affiliate__link",
+                      target: "_blank",
+                      rel: "noopener sponsored" %>
+        </li>
+      <% end %>
+    </ul>
+  </div>
+<% end %>

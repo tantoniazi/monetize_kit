@@ -1,0 +1,12 @@
+/.bundle/
+/.yardoc
+/doc/
+/Gemfile.lock
+/log/*
+!/log/.keep
+/pkg/
+*.gem
+/tmp/*
+!/tmp/.keep
+/.rspec_status
+/coverage/

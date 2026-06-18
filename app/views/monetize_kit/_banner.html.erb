@@ -1,0 +1,16 @@
+<% if banner %>
+  <% MonetizeKit::Tracker.track_impression(type: "banner", id: banner.id, request: request) %>
+
+  <div class="monetize-banner monetize-banner--<%= banner.position %>">
+    <%= link_to monetize_kit.track_click_path(
+                  type: "banner",
+                  id: banner.id,
+                  redirect_to: banner.link_url
+                ),
+                class: "monetize-banner__link",
+                target: "_blank",
+                rel: "noopener sponsored" do %>
+      <%= image_tag banner.image_url, alt: banner.name, class: "monetize-banner__image" %>
+    <% end %>
+  </div>
+<% end %>
